@@ -128,6 +128,10 @@ select.btn { padding:0 8px; min-width:116px; }
     <div class="filter-row" id="regionFilters"><span class="lbl">大区</span></div>
     <div class="filter-row" id="tagFilters"><span class="lbl">主题</span></div>
     <div class="filter-row" id="evFilters"><span class="lbl">证据</span></div>
+    <div id="filterStatus" style="display:none;padding-top:6px;border-top:1px dashed var(--border);font-size:12.5px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span id="filterStatusText" style="color:var(--accent);font-weight:600"></span>
+      <button class="btn" id="resetFilterBtn" style="height:26px;line-height:24px">重置全部筛选</button>
+    </div>
   </div>
 
   <div class="grid-2" id="highlightsWrap">
@@ -206,11 +210,18 @@ function matchesItem(x, g) {
   return true;
 }
 
+function isFiltered() {
+  return state.region !== 'ALL' || state.tag !== 'ALL' || state.ev !== 'ALL' || state.q !== '' || state.hideRead;
+}
+
 function render() {
   const d = DATA.digest;
+  const filtered = isFiltered();
+  document.getElementById('highlightsWrap').style.display = filtered ? 'none' : '';
   const root = document.getElementById('regionsRoot');
   let htmlOut = '';
   let visibleTotal = 0;
+  let visibleLangs = 0;
 
   for (const reg of d.regions) {
     if (state.region !== 'ALL' && reg.id !== state.region) continue;
@@ -219,7 +230,8 @@ function render() {
     let regCount = 0;
     for (const g of rGroups) {
       const items = g.items.filter(x => matchesItem(x, g));
-      if (!items.length && (state.q || state.tag !== 'ALL' || state.ev !== 'ALL' || state.hideRead)) continue;
+      if (!items.length && filtered) continue;
+      if (items.length) visibleLangs += 1;
       regCount += items.length;
       visibleTotal += items.length;
       const maxI = g.max_items || 5;
@@ -259,6 +271,23 @@ function render() {
         </section>`;
     }
   }
+  const statusBar = document.getElementById('filterStatus');
+  if (filtered) {
+    const parts = [];
+    if (state.region !== 'ALL') {
+      const rObj = d.regions.find(r => r.id === state.region);
+      parts.push('大区：' + (rObj ? rObj.name : state.region));
+    }
+    if (state.tag !== 'ALL') parts.push('主题：' + state.tag);
+    if (state.ev !== 'ALL') parts.push('证据：' + state.ev);
+    if (state.q) parts.push('搜索：“' + state.q + '”');
+    if (state.hideRead) parts.push('已隐藏已读');
+    document.getElementById('filterStatusText').textContent =
+      `筛选生效（${parts.join(' · ')}）→ 共命中 ${visibleTotal} 条（覆盖 ${visibleLangs} 个语种）`;
+    statusBar.style.display = 'flex';
+  } else {
+    statusBar.style.display = 'none';
+  }
   root.innerHTML = htmlOut || '<div class="panel empty">当前筛选条件下没有匹配的新闻条目</div>';
 }
 
@@ -286,6 +315,16 @@ document.getElementById('toggleReadBtn').addEventListener('click', e => {
 document.getElementById('themeBtn').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+});
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  state = { region: 'ALL', tag: 'ALL', ev: 'ALL', q: '', hideRead: false };
+  document.getElementById('searchInput').value = '';
+  document.getElementById('toggleReadBtn').classList.remove('active');
+  ['regionFilters', 'tagFilters', 'evFilters'].forEach(id => {
+    const pills = document.getElementById(id).querySelectorAll('.pill');
+    pills.forEach((p, i) => p.classList.toggle('active', i === 0));
+  });
+  render();
 });
 
 document.getElementById('auditPanel').innerHTML = `<b>覆盖审计与口径说明</b><p>${esc(DATA.limits_text)}</p><p>${esc(DATA.validation_summary)}</p>`;
