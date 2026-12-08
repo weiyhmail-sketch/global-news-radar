@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算法之外的世界新闻频道｜纯科技与产业固定样刊（2026-12-08）</title>
+<style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+  --accent:#2563eb; --accent-soft:#eff6ff; --banner:#0f172a; --banner-text:#ffffff;
+}
+[data-theme="dark"] {
+  --bg:#0b1120; --card:#111827; --text:#f1f5f9; --muted:#94a3b8; --border:#1e293b;
+  --accent:#3b82f6; --accent-soft:#172554; --banner:#1e293b; --banner-text:#f8fafc;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;
+}
+.topbar {
+  position:sticky; top:0; z-index:20; background:var(--card); border-bottom:1px solid var(--border);
+  padding:10px 16px; box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+@media (max-width:640px) { .topbar { position:static; } }
+.top-inner { max-width:1080px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.brand h1 { font-size:18px; margin:0; }
+.brand .sub { font-size:12px; color:var(--muted); }
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+input[type="search"] {
+  padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg);
+  color:var(--text); min-width:210px; height:32px; font-size:13px;
+}
+.btn {
+  padding:0 10px; height:32px; line-height:30px; border:1px solid var(--border); border-radius:8px; background:var(--card);
+  color:var(--text); cursor:pointer; font-size:12px; font-weight:600; white-space:nowrap;
+}
+select.btn { padding:0 8px; min-width:116px; }
+.btn:hover, .btn.active { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.wrap { max-width:1080px; margin:16px auto; padding:0 16px 48px; }
+.filter-bar {
+  background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 14px;
+  margin-bottom:16px; display:flex; flex-direction:column; gap:8px;
+}
+.filter-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.filter-row .lbl { font-size:12px; color:var(--muted); font-weight:600; min-width:52px; }
+.pill {
+  padding:3px 9px; border-radius:999px; border:1px solid var(--border); background:var(--bg);
+  color:var(--text); font-size:12px; cursor:pointer;
+}
+.pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; margin-bottom:18px; align-items:start; }
+@media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } }
+.panel {
+  background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px;
+}
+.panel h2 { font-size:15px; margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; }
+.region-sec { margin-top:20px; }
+.region-hd {
+  background:var(--banner); color:var(--banner-text); padding:8px 14px; border-radius:8px;
+  font-size:15px; font-weight:700; display:flex; justify-content:space-between; align-items:center;
+}
+.region-hd span { font-size:12px; font-weight:400; opacity:.8; }
+.lang-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; margin-top:12px; }
+.lang-card {
+  background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px;
+}
+.lang-card.wide { grid-column:1 / -1; }
+.lang-hd {
+  display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border);
+  padding-bottom:6px; margin-bottom:8px; font-weight:700; font-size:14.5px;
+}
+.lang-hd small { font-weight:400; color:var(--muted); font-size:12px; }
+.item { padding:7px 0; border-bottom:1px dashed var(--border); }
+.item:last-child { border-bottom:0; }
+.item.read { opacity:.48; }
+.item-top { display:flex; align-items:flex-start; gap:6px; }
+.item-top input[type="checkbox"] { margin-top:4px; cursor:pointer; }
+.item a { color:var(--text); font-weight:600; text-decoration:none; }
+.item a:hover { color:var(--accent); text-decoration:underline; }
+.sum { font-size:13px; color:var(--text); margin:3px 0 3px 20px; opacity:.92; }
+.meta { font-size:11.5px; color:var(--muted); margin-left:20px; }
+.diff { margin:4px 0 0 20px; font-size:12px; color:var(--accent); background:var(--accent-soft); padding:4px 8px; border-radius:6px; }
+.tag {
+  display:inline-block; font-size:11px; padding:1px 5px; border-radius:4px; margin-right:4px; font-weight:600;
+}
+.t-科技 { background:#dbeafe; color:#1d4ed8; } .t-财经 { background:#d1fae5; color:#047857; }
+.t-地缘 { background:#fee2e2; color:#b91c1c; } .t-政策 { background:#ede9fe; color:#6d28d9; }
+.t-司法 { background:#fef3c7; color:#92400e; } .t-突发 { background:#ffe4e6; color:#be123c; }
+.t-社会 { background:#e2e8f0; color:#334155; }
+.ev-多源交叉 { background:#d1fae5; color:#065f46; }
+.ev-单源报道 { background:#f1f5f9; color:#475569; }
+.ev-单方口径 { background:#ffedd5; color:#9a3412; }
+.sub-b { background:#e0f2fe; color:#0369a1; }
+.gr-b { background:#e2e8f0; color:#334155; }
+[data-theme="dark"] .t-科技 { background:#1e3a8a; color:#bfdbfe; }
+[data-theme="dark"] .t-财经 { background:#064e3b; color:#a7f3d0; }
+[data-theme="dark"] .t-地缘 { background:#7f1d1d; color:#fecaca; }
+[data-theme="dark"] .t-政策 { background:#4c1d95; color:#ddd6fe; }
+[data-theme="dark"] .t-司法 { background:#78350f; color:#fde68a; }
+[data-theme="dark"] .t-突发 { background:#881337; color:#fecdd3; }
+[data-theme="dark"] .t-社会, [data-theme="dark"] .gr-b, [data-theme="dark"] .ev-单源报道 { background:#1e293b; color:#cbd5e1; }
+[data-theme="dark"] .ev-多源交叉 { background:#064e3b; color:#6ee7b7; }
+[data-theme="dark"] .ev-单方口径 { background:#7c2d12; color:#fdba74; }
+[data-theme="dark"] .sub-b { background:#0c4a6e; color:#bae6fd; }
+.audit-box { margin-top:24px; font-size:12.5px; color:var(--muted); }
+.empty { text-align:center; padding:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <h1 id="pageTitle"></h1>
+      <div class="sub" id="pageSub"></div>
+    </div>
+    <div class="controls">
+      <select class="btn" id="archiveSelect" style="display:none" title="切换历史期数"></select>
+      <input type="search" id="searchInput" placeholder="搜索标题、摘要、媒体、语种…">
+      <button class="btn" id="toggleReadBtn">隐藏已读</button>
+      <button class="btn" id="themeBtn">深浅切换</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="filter-bar">
+    <div class="filter-row" id="regionFilters"><span class="lbl">大区</span></div>
+    <div class="filter-row" id="tagFilters"><span class="lbl">主题</span></div>
+    <div class="filter-row" id="evFilters"><span class="lbl">证据</span></div>
+    <div id="filterStatus" style="display:none;padding-top:6px;border-top:1px dashed var(--border);font-size:12.5px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span id="filterStatusText" style="color:var(--accent);font-weight:600"></span>
+      <button class="btn" id="resetFilterBtn" style="height:26px;line-height:24px">重置全部筛选</button>
+    </div>
+  </div>
+
+  <div class="grid-2" id="highlightsWrap">
+    <div class="panel"><h2>一、跨语种产业焦点（多语种视角对照）<span id="topCount" style="font-size:12px;color:var(--muted)"></span></h2><div id="topList"></div></div>
+    <div class="panel"><h2>二、非英中科技与产业选读<span id="bsCount" style="font-size:12px;color:var(--muted)"></span></h2><div id="bsList"></div></div>
+  </div>
+
+  <div id="regionsRoot"></div>
+  <div class="panel audit-box" id="auditPanel"></div>
+</div>
+
+<script id="radar-data" type="application/json">{"digest": {"schema_version": "3.0-sample", "date": "2026-12-08", "timezone": "Asia/Shanghai", "cutoff_utc": "2026-12-08T07:37:35.688325+00:00", "cutoff_beijing": "2026-12-08 15:37", "curated_at_utc": "2026-12-08T11:45:32.421560+00:00", "model": "Gemini Neon（固定科技/产业公开样刊）", "priority_topics": ["AI / 科技 / 产业与监管", "宏观经济 / 金融市场 / 贸易政策"], "regions": [{"id": "asia", "name": "亚洲", "subtitle": "东亚 · 东南亚 · 南亚 · 中亚"}, {"id": "europe", "name": "欧洲", "subtitle": "西欧 · 北欧 · 东欧 · 英语跨区"}, {"id": "americas", "name": "美洲", "subtitle": "拉美 · 北美 · 伊比利亚"}, {"id": "mena", "name": "中东与北非", "subtitle": "海湾 · 黎凡特 · 北非"}, {"id": "africa", "name": "非洲", "subtitle": "东非 · 西非 · 南部非洲 · 非洲之角"}], "global_top10": [{"rank": 1, "primary_id": 763, "primary_fingerprint": "e84141148341bce9", "headline": "特斯拉与SpaceX暂时取消合并计划", "summary": "特斯拉与SpaceX已至少暂时取消合并计划；若双方合并，原本将进一步巩固埃隆·马斯克对两家公司的控制权。", "url": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off", "source": "NPR News", "primary_lang": "英语", "languages": ["英语", "日语", "葡萄牙语"], "related_ids": [524, 1394], "impact_reason": "万亿美元级科技巨头合并告吹，牵动全球资本市场与产业格局。", "perspective_diff": "日媒据SEC文件指估值分歧；英媒称至少暂时取消并提控制权；葡媒突出万亿交易规模。", "topic_tag": "财经"}, {"rank": 2, "primary_id": 567, "primary_fingerprint": "b1bdb6692cd8d533", "headline": "梅赛德斯-奔驰与工会达成协议：每周加时2.5小时换2032年前不关厂", "summary": "面对中国竞争压力，梅赛德斯-奔驰与工会达成妥协：承诺2032年前不关厂，换取员工每周多工作2.5小时且不加薪。", "url": "https://www.lemonde.fr/economie/article/2026/12/07/chez-mercedes-benz-le-syndicat-ig-metall-accepte-un-allongement-du-temps-de-travail-pour-garantir-le-maintien-des-usines_6819116_3234.html", "source": "Le Monde Économie", "primary_lang": "法语", "languages": ["法语", "英语"], "related_ids": [736], "impact_reason": "欧洲汽车制造业面对成本与竞争压力，出现以工时换产能的新劳资折中。", "perspective_diff": "法媒突出“2032年前不关厂”承诺与竞争背景；英媒聚焦员工每周无偿加时2.5小时的初步协议条款。", "topic_tag": "财经"}], "blindspots": [{"rank": 1, "item_id": 571, "fingerprint": "e5d49f3342f06628", "lang": "法语", "headline": "欧盟委员会修改企业并购规则，以助力培育“全球领军企业”", "summary": "欧盟委员会周一宣布重塑竞争政策并修改并购规则，在审查中提升企业竞争力、创新能力与欧洲韧性权重，以培育全球领军企业。", "url": "https://www.lemonde.fr/economie/article/2026/12/07/la-commission-europeenne-change-les-regles-de-fusions-et-acquisitions-pour-favoriser-l-emergence-de-champions-mondiaux_6819143_3234.html", "source": "Le Monde Économie", "why_blindspot": "欧盟修订并购规则侧重创新与韧性，折射欧洲产业政策转向。", "topic_tag": "政策"}, {"rank": 2, "item_id": 1395, "fingerprint": "a284dd15297d684f", "lang": "葡萄牙语", "headline": "巴西推出新财政调整方案，拟对银行和科技巨头加税", "summary": "巴西政府公布财政方案，拟削减开支并对银行、科技巨头及富裕农场主加税，预计至2030年影响6459亿雷亚尔，待国会批准。", "url": "https://www.bbc.com/portuguese/articles/cm0l3ey62408o", "source": "BBC 葡萄牙语", "why_blindspot": "巴西拟削支并对银行及科技巨头加税，重大财政调整方案待批。", "topic_tag": "财经"}, {"rank": 3, "item_id": 1015, "fingerprint": "ab7414d5315f032b", "lang": "马来语", "headline": "马来西亚拟推数据中心采用替代水源，防冲击民生工业供水", "summary": "马来西亚能源转型与水务转型部称，政府正研究建议数据中心采用替代水源，以确保其运营不影响居民与其他工业部门供水。", "url": "https://www.astroawani.com/berita-malaysia/pusat-data-disaran-guna-sumber-air-alternatif-bagi-penuhi-keperluan-air-petra", "source": "Astro Awani", "why_blindspot": "东南亚数据中心扩张引发的水资源约束，中英主流科技媒体较少关注。", "topic_tag": "科技"}], "groups": [{"lang": "中文", "region_id": "asia", "region": "亚洲", "subregion": "内地·台湾·新加坡", "tier": 1, "max_items": 4, "candidate_count": 56, "independent_groups": ["chinanews", "cn_mainland_gnews", "cn_mainland_major", "cna", "ithome", "sg_zh_media"], "items": [{"id": 38, "fingerprint": "05d7de1c2fc00e6a", "lang": "中文", "headline": "中国11月外储降至3.3841万亿美元，连续25个月增持黄金", "summary": "中国外管局公布，11月底外汇储备3.3841万亿美元，环比降210亿美元（0.62%），官方连续25个月增持黄金。", "topic_tag": "财经", "event": "中国11月外储与黄金储备数据", "local": true, "source": "中央社CNA(台湾·两岸)", "independent_group": "cna", "title": "中國連續25個月增持黃金 11月外匯存底下降", "url": "https://www.cna.com.tw/news/acn/202612070299.aspx", "evidence": "媒体RSS标题/摘要", "reason": "外储与央行购金硬数据", "date_info": {"raw_date": "Mon, 07 Dec 2026 23:07:49 +0800", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T15:07:49+00:00", "published_beijing": "2026-12-07T23:07:49+08:00", "calendar_date": "2026-12-07", "age_hours": 16.5, "timezone_known": true, "display_time": "12-07 23:07 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "台湾", "warnings": []}, {"id": 10, "fingerprint": "c2a55e8de8fe376e", "lang": "中文", "headline": "MiniMax开源MFlashKV，称国产SSD可将KV Cache降本约99%", "summary": "MiniMax开源加速组件MFlashKV，支持远端SSD异步读写，据报道用国产SSD可将KV Cache成本降约99%。", "topic_tag": "科技", "event": "MiniMax开源MFlashKV", "local": true, "source": "中新网", "independent_group": "chinanews", "title": "MiniMax开源MFlashKV：用国产SSD将KV Cache成本降低约99%", "url": "https://www.chinanews.com.cn/cj/2026/12-08/10744861.shtml", "evidence": "媒体RSS标题/摘要", "reason": "国产算力降本开源突破", "date_info": {"raw_date": "Tue, 8 Dec 2026 15:22:04 +0800", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T07:22:04+00:00", "published_beijing": "2026-12-08T15:22:04+08:00", "calendar_date": "2026-12-08", "age_hours": 0.26, "timezone_known": true, "display_time": "12-08 15:22 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "中国内地", "warnings": []}, {"id": 74, "fingerprint": "be9730d632fdc2ef", "lang": "中文", "headline": "消息称蚂蚁整合灵光与阿宝产研团队，加码个人智能体", "summary": "据《科创板日报》报道，蚂蚁整合灵光、阿宝团队加码个人智能体，称灵光用户破2000万，2.0版两周托管事务超300万项。", "topic_tag": "科技", "event": "蚂蚁整合个人智能体团队", "local": true, "source": "IT之家(内地科技)", "independent_group": "ithome", "title": "消息称蚂蚁整合灵光阿宝，加码个人智能体", "url": "https://www.ithome.com/1/038/545.htm", "evidence": "媒体RSS标题/摘要", "reason": "巨头整合加码AI智能体", "date_info": {"raw_date": "Tue, 08 Dec 2026 06:42:31 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T06:42:31+00:00", "published_beijing": "2026-12-08T14:42:31+08:00", "calendar_date": "2026-12-08", "age_hours": 0.92, "timezone_known": true, "display_time": "12-08 14:42 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "中国内地", "warnings": []}, {"id": 1074, "fingerprint": "cd14eb8309f56fab", "lang": "中文", "headline": "欧洲多地针对数据中心扩张的反对声音日益加剧", "summary": "据《联合早报》12月7日报道，欧洲多地针对数据中心扩张的反对声音日益加剧，但聚合摘要未披露具体国家与受阻项目细节。", "topic_tag": "科技", "event": "欧洲反对数据中心扩张加剧", "local": false, "source": "联合早报/新加坡中文(聚合)", "independent_group": "sg_zh_media", "title": "Opposition to data centre expansion grows across Europe - 联合早报", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcXRJWW40bVFUaDUzYU5GV1E1TVhMR002TUlzS2hGVWZYcHNidkZRWWpMNmliSHp0OFp5RkxZcnVyY1lwQkZFRFQ5SHd3QUxxSUVoVmo0eldUYUNxb1B4emFSNW9DdUhZdklNb0Vob3hIM0ZfclJXcGlraDNMN2duX0J5NUdUajZWSXpfdEUxT185VlpqS0ow?oc=5", "evidence": "聚合摘要（Google News 定向RSS）", "reason": "欧洲算力基建扩张受阻", "date_info": {"raw_date": "Mon, 07 Dec 2026 14:55:30 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T14:55:30+00:00", "published_beijing": "2026-12-07T22:55:30+08:00", "calendar_date": "2026-12-07", "age_hours": 16.7, "timezone_known": true, "display_time": "12-07 22:55 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "新加坡", "warnings": []}], "note": ""}, {"lang": "日语", "region_id": "asia", "region": "亚洲", "subregion": "东亚", "tier": 1, "max_items": 5, "candidate_count": 56, "independent_groups": ["asahi", "itmedia", "nhk"], "items": [{"id": 464, "fingerprint": "9aaaae6e6e928cbb", "lang": "日语", "headline": "日本7至9月GDP改定值环比下调至负0.2%", "summary": "据朝日新闻12月8日报道，日本7月至9月季度国内生产总值（GDP）改定值公布，环比被下调至负0.2%。", "topic_tag": "财经", "event": "日本三季度GDP下修", "local": true, "source": "朝日新闻", "independent_group": "asahi", "title": "前期比マイナス0.2%に下方修正 7～9月期GDPの改定値", "url": "http://www.asahi.com/articles/ASVD80FG7VD8ULFA00KM.html", "evidence": "媒体RSS标题/摘要", "reason": "日本核心宏观数据", "date_info": {"raw_date": "2026-12-08T10:43:25+09:00", "parse_method": "iso8601_tz", "freshness": "within_24h", "published_utc": "2026-12-08T01:43:25+00:00", "published_beijing": "2026-12-08T09:43:25+08:00", "calendar_date": "2026-12-08", "age_hours": 5.9, "timezone_known": true, "display_time": "12-08 09:43 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "", "warnings": []}, {"id": 524, "fingerprint": "dc4790d7b436303b", "lang": "日语", "headline": "SpaceX与特斯拉因估值分歧终止合并谈判", "summary": "SpaceX与特斯拉向SEC提交文件称，双方特别委员会未能就估值与价格条件达成一致，两家公司已终止合并谈判。", "topic_tag": "财经", "event": "SpaceX与特斯拉终止合并", "local": false, "source": "ITmedia NEWS", "independent_group": "itmedia", "title": "SpaceXとTesla、合併協議を打ち切り 評価額などで合意できず", "url": "https://www.itmedia.co.jp/news/article/2612/08/2000003804", "evidence": "媒体RSS标题/摘要", "reason": "全球科技并购生变", "date_info": {"raw_date": "Tue, 08 Dec 2026 07:46:31 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T22:46:31+00:00", "published_beijing": "2026-12-08T06:46:31+08:00", "calendar_date": "2026-12-08", "age_hours": 8.85, "timezone_known": true, "display_time": "12-08 06:46 北京时间", "window_label": "24h内", "note": ""}, "global_ref": 1, "evidence_level": "多源交叉", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 534, "fingerprint": "cff6346b709040a5", "lang": "日语", "headline": "日本2026年泄露信息激增逾13倍至约6.66亿件", "summary": "MM总研称，截至11月末，日本2026年泄露或疑似泄露信息约6.66亿件，同比增近13.4倍，约96%在下半年。", "topic_tag": "科技", "event": "日本信息泄露激增", "local": true, "source": "ITmedia NEWS", "independent_group": "itmedia", "title": "国内で漏えいした情報の件数、1年で13倍超に 約6.7億件、約96％が下半期に集中", "url": "https://www.itmedia.co.jp/news/article/2612/08/2000003822", "evidence": "媒体RSS标题/摘要", "reason": "日本网安风险激增", "date_info": {"raw_date": "Tue, 08 Dec 2026 16:00:00 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T07:00:00+00:00", "published_beijing": "2026-12-08T15:00:00+08:00", "calendar_date": "2026-12-08", "age_hours": 0.63, "timezone_known": true, "display_time": "12-08 15:00 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 527, "fingerprint": "56f10cb0216b8556", "lang": "日语", "headline": "OpenAI、微软、英伟达与Notion推动AI智能体互操作", "summary": "OpenAI、微软、英伟达与Notion启动互操作倡议，拟扩大MCP等标准支持，推动跨AI工具共享知识与技能。", "topic_tag": "科技", "event": "AI智能体互操作倡议", "local": false, "source": "ITmedia NEWS", "independent_group": "itmedia", "title": "OpenAI、Microsoft、NVIDIA、NotionがAIエージェントの相互運用性向上で協力 スキルや指示を持ち運べるように", "url": "https://www.itmedia.co.jp/news/article/2612/08/2000003808", "evidence": "媒体RSS标题/摘要", "reason": "AI巨头共建标准", "date_info": {"raw_date": "Tue, 08 Dec 2026 09:30:40 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T00:30:40+00:00", "published_beijing": "2026-12-08T08:30:40+08:00", "calendar_date": "2026-12-08", "age_hours": 7.12, "timezone_known": true, "display_time": "12-08 08:30 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 520, "fingerprint": "087ada4cb1d1238e", "lang": "日语", "headline": "MIT与微软研究：引入GitHub Copilot企业IT招聘降29%", "summary": "MIT与微软研究分析5414家企业称，引入GitHub Copilot的企业IT工程师新招减29%，年轻岗降约四成。", "topic_tag": "科技", "event": "AI编程冲击IT招聘", "local": false, "source": "ITmedia NEWS", "independent_group": "itmedia", "title": "「GitHub Copilot」導入企業、ITエンジニア新規採用が29％減 若手は約4割減 MITとMicrosoftが5414社を分析", "url": "https://www.itmedia.co.jp/news/article/2612/08/2000003685", "evidence": "媒体RSS标题/摘要", "reason": "AI冲击就业实证", "date_info": {"raw_date": "Tue, 08 Dec 2026 12:00:00 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T03:00:00+00:00", "published_beijing": "2026-12-08T11:00:00+08:00", "calendar_date": "2026-12-08", "age_hours": 4.63, "timezone_known": true, "display_time": "12-08 11:00 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}], "note": ""}, {"lang": "韩语", "region_id": "asia", "region": "亚洲", "subregion": "东亚", "tier": 1, "max_items": 3, "candidate_count": 56, "independent_groups": ["sbs", "yonhap"], "items": [{"id": 957, "fingerprint": "2e586bf90ee46e7b", "lang": "韩语", "headline": "韩国政府携手英伟达在延世大学建AI基站基地", "summary": "韩国政府与英伟达合作，将在延世大学设立智能基站（AI-RAN）研究实证基地，供本土企业、高校及科研机构共用。", "topic_tag": "科技", "event": "韩与英伟达共建AI-RAN基地", "local": true, "source": "韩联社产业IT", "independent_group": "yonhap", "title": "정부·엔비디아, 연세대에 지능형 기지국 연구거점", "url": "https://www.yna.co.kr/view/AKR20261208132200017", "evidence": "媒体RSS标题/摘要", "reason": "英伟达AI通信合作落地", "date_info": {"raw_date": "Tue, 8 Dec 2026 16:00:01 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T07:00:01+00:00", "published_beijing": "2026-12-08T15:00:01+08:00", "calendar_date": "2026-12-08", "age_hours": 0.63, "timezone_known": true, "display_time": "12-08 15:00 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 945, "fingerprint": "6cc02601cae073fc", "lang": "韩语", "headline": "三星电子与SK海力士反弹收涨 3日来首次走高", "summary": "8日韩国芯片双雄成功转涨，三星电子收涨0.8%，SK海力士收涨2.9%，两家公司股价时隔3个交易日重拾涨势。", "topic_tag": "财经", "event": "三星与SK海力士股价反弹", "local": true, "source": "韩联社经济", "independent_group": "yonhap", "title": "[특징주] 삼전 0.8%, 하이닉스 2.9% 강세…3거래일만 상승 마감(종합)", "url": "https://www.yna.co.kr/view/AKR20261208046251008", "evidence": "媒体RSS标题/摘要", "reason": "韩半导体双雄反弹收涨", "date_info": {"raw_date": "Tue, 8 Dec 2026 15:58:09 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T06:58:09+00:00", "published_beijing": "2026-12-08T14:58:09+08:00", "calendar_date": "2026-12-08", "age_hours": 0.66, "timezone_known": true, "display_time": "12-08 14:58 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 954, "fingerprint": "4562a0c69b146a36", "lang": "韩语", "headline": "纳斯达克23小时交易首日 韩三大券商交易额增18%", "summary": "美国纳斯达克将交易时间延长至23小时的首日，韩国3家主要证券公司的美股日间交易额增长18%（近两成）。", "topic_tag": "财经", "event": "纳斯达克延长交易推升韩美股成交", "local": true, "source": "韩联社经济", "independent_group": "yonhap", "title": "'나스닥 23시간 거래' 첫날…주요 증권사 3곳 거래대금 18%↑", "url": "https://www.yna.co.kr/view/AKR20261208127100008", "evidence": "媒体RSS标题/摘要", "reason": "跨境金融市场机制变化", "date_info": {"raw_date": "Tue, 8 Dec 2026 15:50:28 +0900", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T06:50:28+00:00", "published_beijing": "2026-12-08T14:50:28+08:00", "calendar_date": "2026-12-08", "age_hours": 0.79, "timezone_known": true, "display_time": "12-08 14:50 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}], "note": ""}, {"lang": "越南语", "region_id": "asia", "region": "亚洲", "subregion": "东南亚", "tier": 2, "max_items": 1, "candidate_count": 31, "independent_groups": ["bbc", "vnexpress"], "items": [{"id": 1429, "fingerprint": "4b4b73d55c9a809f", "lang": "越南语", "headline": "越南拟于2030年建成东盟数据中心枢纽，专家表达疑虑", "summary": "越南政治局近期提出目标，计划在不到四年内、于2030年将越南打造成东盟数据中心枢纽，但专家对该目标的可行性表示怀疑。", "topic_tag": "科技", "event": "越南东盟数据中心目标", "local": true, "source": "BBC 越南语", "independent_group": "bbc", "title": "Bộ Chính trị muốn Việt Nam trở thành trung tâm dữ liệu ở ASEAN vào năm 2030, chuyên gia bày tỏ hoài nghi", "url": "https://www.bbc.com/vietnamese/articles/c6qj59k47z9ro", "evidence": "BBC官方公开RSS镜像标题/摘要", "reason": "越南数字基建国家目标", "date_info": {"raw_date": "lúc 01:25:28 Thứ Hai, 7 tháng 12, 2026", "parse_method": "vietnamese_calendar", "freshness": "calendar_48h_tz_unknown", "published_utc": null, "published_beijing": null, "calendar_date": "2026-12-07", "age_hours": null, "timezone_known": false, "display_time": "源页 12-07 01:25 (时区未明)", "window_label": "48h补充·时区未明", "note": "源页提供日历日期但未标注时区，保守按48小时补充处理"}, "global_ref": null, "evidence_level": "单源报道", "source_role": "international_service", "subregion": "", "warnings": []}], "note": ""}, {"lang": "印尼语", "region_id": "asia", "region": "亚洲", "subregion": "东南亚", "tier": 2, "max_items": 1, "candidate_count": 38, "independent_groups": ["antara", "cnbc_id"], "items": [{"id": 265, "fingerprint": "e80e4649fa688a1e", "lang": "印尼语", "headline": "印尼拟借总统条例与ISRM压降物流成本冲刺6%增速", "summary": "印尼物流成本仍占GDP的14.29%，部长艾尔朗加称拟借总统条例与ISRM降本，冲刺2027年6%经济增长。", "topic_tag": "财经", "event": "印尼推ISRM压降物流成本", "local": true, "source": "CNBC Indonesia", "independent_group": "cnbc_id", "title": "Biaya Logistik RI Masih 14,29% dari PDB, Airlangga Siapkan Jurus Baru", "url": "https://www.cnbcindonesia.com/news/20261208115449-4-791931/biaya-logistik-ri-masih-1429-dari-pdb-airlangga-siapkan-jurus-baru", "evidence": "媒体RSS标题/摘要", "reason": "印尼宏观降本与增长", "date_info": {"raw_date": "Tue, 08 Dec 2026 12:05:51 +0700", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T05:05:51+00:00", "published_beijing": "2026-12-08T13:05:51+08:00", "calendar_date": "2026-12-08", "age_hours": 2.53, "timezone_known": true, "display_time": "12-08 13:05 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}], "note": ""}, {"lang": "马来语", "region_id": "asia", "region": "亚洲", "subregion": "东南亚", "tier": 2, "max_items": 1, "candidate_count": 24, "independent_groups": ["awani"], "items": [{"id": 1015, "fingerprint": "ab7414d5315f032b", "lang": "马来语", "headline": "马来西亚拟推数据中心采用替代水源，防冲击民生工业供水", "summary": "马来西亚能源转型与水务转型部称，政府正研究建议数据中心采用替代水源，以确保其运营不影响居民与其他工业部门供水。", "topic_tag": "科技", "event": "马来西亚数据中心水源监管", "local": true, "source": "Astro Awani", "independent_group": "awani", "title": "Pusat data disaran guna sumber air alternatif bagi penuhi keperluan air - PETRA", "url": "https://www.astroawani.com/berita-malaysia/pusat-data-disaran-guna-sumber-air-alternatif-bagi-penuhi-keperluan-air-petra", "evidence": "媒体RSS标题/摘要", "reason": "数据中心水务监管", "date_info": {"raw_date": "Tue, 08 Dec 2026 14:40:25 +0800", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T06:40:25+00:00", "published_beijing": "2026-12-08T14:40:25+08:00", "calendar_date": "2026-12-08", "age_hours": 0.95, "timezone_known": true, "display_time": "12-08 14:40 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}, {"lang": "泰米尔语", "region_id": "asia", "region": "亚洲", "subregion": "南亚", "tier": 2, "max_items": 1, "candidate_count": 26, "independent_groups": ["bbc", "gnews_bbc", "gnews_dinakaran", "gnews_dinamalar", "gnews_hindu_tamil_thisai", "gnews_nakkheeran", "gnews_narendramodi.in", "gnews_puthiyathalaimurai", "gnews_tamil_murasu"], "items": [{"id": 1384, "fingerprint": "2bf20583d4f5b1aa", "lang": "泰米尔语", "headline": "印度央行近月持续将成吨海外黄金运回国内", "summary": "据BBC泰米尔语报道，在金价较峰值下跌约35%之际，印度储备银行近数月持续将存放在海外的成吨黄金运回印度国内。", "topic_tag": "财经", "event": "印度央行运回海外黄金", "local": true, "source": "BBC 泰米尔语", "independent_group": "bbc", "title": "வெளிநாடுகளில் சேமித்த தங்கத்தை ரிசர்வ் வங்கி டன்கணக்கில் இந்தியா கொண்டு வருவது ஏன்?", "url": "https://www.bbc.com/tamil/articles/cr5y1wpwjpp3o", "evidence": "BBC官方公开RSS镜像标题/摘要", "reason": "央行运金涉宏观储备", "date_info": {"raw_date": "திங்கள், 7 டிசம்பர், 2026 அன்று 12:38:14 PM", "parse_method": "localized_calendar", "freshness": "calendar_48h_tz_unknown", "published_utc": null, "published_beijing": null, "calendar_date": "2026-12-07", "age_hours": null, "timezone_known": false, "display_time": "源页 12-07 12:38 (时区未明)", "window_label": "48h补充·时区未明", "note": "源页提供日历日期但未标注时区，保守按48小时补充处理"}, "global_ref": null, "evidence_level": "单源报道", "source_role": "international_service", "subregion": "", "warnings": []}], "note": ""}, {"lang": "英语", "region_id": "europe", "region": "欧洲", "subregion": "欧美与国际", "tier": 1, "max_items": 4, "candidate_count": 56, "independent_groups": ["cnbc", "gnews_al_jazeera", "gnews_deccan_chronicle", "gnews_ndtv", "gnews_ndtv_profit", "gnews_reuters", "gnews_the_hindu", "gnews_the_indian_express", "gnews_the_times_of_india", "npr", "theregister"], "items": [{"id": 744, "fingerprint": "2f8b6610c0e4b19d", "lang": "英语", "headline": "澳大利亚12月维持利率于18年高位，暂停连续五次加息", "summary": "澳大利亚12月将基准现金利率维持在18年高位，因政策制定者在顽固通胀与经济放缓间权衡，暂停了此前连续五次加息。", "topic_tag": "财经", "event": "澳维持18年高位利率暂停加息", "local": true, "source": "CNBC World Economy", "independent_group": "cnbc", "title": "Australia keeps rates at 18-year high in December, pausing hikes as growth slows", "url": "https://www.cnbc.com/2026/12/08/australia-rba-rate-decision-december-.html", "evidence": "媒体RSS标题/摘要", "reason": "澳洲货币政策重要转向", "date_info": {"raw_date": "Tue, 08 Dec 2026 04:08:35 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T04:08:35+00:00", "published_beijing": "2026-12-08T12:08:35+08:00", "calendar_date": "2026-12-08", "age_hours": 3.48, "timezone_known": true, "display_time": "12-08 12:08 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "宏观/金融", "warnings": []}, {"id": 736, "fingerprint": "cc002315cd7c7eda", "lang": "英语", "headline": "梅赛德斯-奔驰员工同意每周无偿加班2.5小时以保德国工厂", "summary": "根据一项初步协议，梅赛德斯-奔驰员工同意每周无偿多工作2.5小时，以保住该车企位于德国的工厂免于关闭。", "topic_tag": "财经", "event": "奔驰德国员工无偿加班保厂", "local": true, "source": "CNBC World Economy", "independent_group": "cnbc", "title": "Mercedes staff agree to work more without extra pay to keep German factories open", "url": "https://www.cnbc.com/2026/12/07/mercedes-mbg-deal-autos-germany-volkswagen.html", "evidence": "媒体RSS标题/摘要", "reason": "欧洲制造业承压标志事件", "date_info": {"raw_date": "Mon, 07 Dec 2026 15:55:38 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T15:55:38+00:00", "published_beijing": "2026-12-07T23:55:38+08:00", "calendar_date": "2026-12-07", "age_hours": 15.7, "timezone_known": true, "display_time": "12-07 23:55 北京时间", "window_label": "24h内", "note": ""}, "global_ref": 2, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "宏观/金融", "warnings": []}, {"id": 773, "fingerprint": "70191489c1385648", "lang": "英语", "headline": "LG电池业务遭疑似网络攻击，全球工厂停产紧急抢修", "summary": "特斯拉与通用汽车的电池供应商LG电池业务在遭遇疑似网络攻击后关闭全球工厂，正紧急恢复生产，LG集团同步调查疑似入侵。", "topic_tag": "科技", "event": "LG电池遭网攻全球停产", "local": false, "source": "The Register", "independent_group": "theregister", "title": "LG battery biz pulls plug on factories worldwide after cyberattack", "url": "https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932", "evidence": "媒体RSS标题/摘要", "reason": "波及欧美车企供应链安全", "date_info": {"raw_date": "Mon, 07 Dec 2026 13:15:00 +0000", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T13:15:00+00:00", "published_beijing": "2026-12-07T21:15:00+08:00", "calendar_date": "2026-12-07", "age_hours": 18.38, "timezone_known": true, "display_time": "12-07 21:15 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "科技/监管", "warnings": []}, {"id": 763, "fingerprint": "e84141148341bce9", "lang": "英语", "headline": "特斯拉与SpaceX暂时取消合并计划", "summary": "特斯拉与SpaceX已至少暂时取消合并计划；若双方合并，原本将进一步巩固埃隆·马斯克对两家公司的控制权。", "topic_tag": "财经", "event": "特斯拉与SpaceX取消合并", "local": true, "source": "NPR News", "independent_group": "npr", "title": "Tesla and SpaceX call off a merger — at least for now", "url": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off", "evidence": "媒体RSS标题/摘要", "reason": "美科技巨头并购重磅变动", "date_info": {"raw_date": "Mon, 07 Dec 2026 10:38:23 -0500", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T15:38:23+00:00", "published_beijing": "2026-12-07T23:38:23+08:00", "calendar_date": "2026-12-07", "age_hours": 15.99, "timezone_known": true, "display_time": "12-07 23:38 北京时间", "window_label": "24h内", "note": ""}, "global_ref": 1, "evidence_level": "多源交叉", "source_role": "native_local", "subregion": "美国", "warnings": []}], "note": ""}, {"lang": "法语", "region_id": "europe", "region": "欧洲", "subregion": "西欧/法语非洲", "tier": 1, "max_items": 2, "candidate_count": 56, "independent_groups": ["france24", "franceinfo", "lemonde"], "items": [{"id": 571, "fingerprint": "e5d49f3342f06628", "lang": "法语", "headline": "欧盟委员会修改企业并购规则，以助力培育“全球领军企业”", "summary": "欧盟委员会周一宣布重塑竞争政策并修改并购规则，在审查中提升企业竞争力、创新能力与欧洲韧性权重，以培育全球领军企业。", "topic_tag": "政策", "event": "欧盟修改企业并购审查规则", "local": true, "source": "Le Monde Économie", "independent_group": "lemonde", "title": "La Commission européenne change les règles de fusions et acquisitions pour favoriser l’émergence de « champions mondiaux »", "url": "https://www.lemonde.fr/economie/article/2026/12/07/la-commission-europeenne-change-les-regles-de-fusions-et-acquisitions-pour-favoriser-l-emergence-de-champions-mondiaux_6819143_3234.html", "evidence": "媒体RSS标题/摘要", "reason": "欧盟并购竞争政策转向", "date_info": {"raw_date": "Mon, 07 Dec 2026 17:48:56 +0100", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T16:48:56+00:00", "published_beijing": "2026-12-08T00:48:56+08:00", "calendar_date": "2026-12-08", "age_hours": 14.81, "timezone_known": true, "display_time": "12-08 00:48 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}, {"id": 567, "fingerprint": "b1bdb6692cd8d533", "lang": "法语", "headline": "梅赛德斯-奔驰与工会达成协议：每周加时2.5小时换2032年前不关厂", "summary": "面对中国竞争压力，梅赛德斯-奔驰与工会达成妥协：承诺2032年前不关厂，换取员工每周多工作2.5小时且不加薪。", "topic_tag": "财经", "event": "奔驰与工会达成加时保厂协议", "local": true, "source": "Le Monde Économie", "independent_group": "lemonde", "title": "Chez Mercedes-Benz, le syndicat IG Metall accepte un allongement du temps de travail pour garantir le maintien des usines", "url": "https://www.lemonde.fr/economie/article/2026/12/07/chez-mercedes-benz-le-syndicat-ig-metall-accepte-un-allongement-du-temps-de-travail-pour-garantir-le-maintien-des-usines_6819116_3234.html", "evidence": "媒体RSS标题/摘要", "reason": "欧洲车企承压劳资妥协", "date_info": {"raw_date": "Mon, 07 Dec 2026 14:30:00 +0100", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T13:30:00+00:00", "published_beijing": "2026-12-07T21:30:00+08:00", "calendar_date": "2026-12-07", "age_hours": 18.13, "timezone_known": true, "display_time": "12-07 21:30 北京时间", "window_label": "24h内", "note": ""}, "global_ref": 2, "evidence_level": "单源报道", "source_role": "domain_vertical", "subregion": "", "warnings": []}], "note": ""}, {"lang": "意大利语", "region_id": "europe", "region": "欧洲", "subregion": "南欧/欧盟", "tier": 2, "max_items": 1, "candidate_count": 38, "independent_groups": ["ansa", "repubblica"], "items": [{"id": 416, "fingerprint": "f1b62f1835b18189", "lang": "意大利语", "headline": "斯特兰蒂斯缩减意大利米拉菲奥里工厂班次并停续330名临时工", "summary": "斯特兰蒂斯将意大利米拉菲奥里工厂缩为单班并停续330名年轻临时工，工会称系“最坏消息”；奔驰则延长工时以避免关厂。", "topic_tag": "财经", "event": "意德车企裁减班次与保厂调整", "local": true, "source": "ANSA", "independent_group": "ansa", "title": "Stellantis, a Mirafiori un solo turno e 330 giovani interinali non confermati", "url": "https://www.ansa.it/sito/notizie/economia/2026/12/07/stellantis-a-mirafiori-da-gennaio-un-solo-turno-e-330-interinali-non-confermati_1a4fc286-291b-4dff-8c86-a6d65f46bc9a.html", "evidence": "媒体RSS标题/摘要", "reason": "凸显欧洲汽车业承压", "date_info": {"raw_date": "Mon, 7 Dec 2026 22:26:56 +0100", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T21:26:56+00:00", "published_beijing": "2026-12-08T05:26:56+08:00", "calendar_date": "2026-12-08", "age_hours": 10.18, "timezone_known": true, "display_time": "12-08 05:26 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}, {"lang": "葡萄牙语", "region_id": "americas", "region": "美洲", "subregion": "巴西·葡萄牙·葡语非洲", "tier": 1, "max_items": 2, "candidate_count": 38, "independent_groups": ["bbc", "g1", "rtp"], "items": [{"id": 1395, "fingerprint": "a284dd15297d684f", "lang": "葡萄牙语", "headline": "巴西推出新财政调整方案，拟对银行和科技巨头加税", "summary": "巴西政府公布财政方案，拟削减开支并对银行、科技巨头及富裕农场主加税，预计至2030年影响6459亿雷亚尔，待国会批准。", "topic_tag": "财经", "event": "巴西新一轮财政调整方案", "local": true, "source": "BBC 葡萄牙语", "independent_group": "bbc", "title": "Produtores rurais ricos, bancos e Big Techs: quem vai pagar mais imposto com novo pacote de ajuste fiscal de Lula?", "url": "https://www.bbc.com/portuguese/articles/cm0l3ey62408o", "evidence": "BBC官方公开RSS镜像标题/摘要", "reason": "巴西重大财税调整", "date_info": {"raw_date": "terça-feira, 8 de dezembro de 2026 às 00:44:22", "parse_method": "localized_calendar", "freshness": "calendar_48h_tz_unknown", "published_utc": null, "published_beijing": null, "calendar_date": "2026-12-08", "age_hours": null, "timezone_known": false, "display_time": "源页 12-08 00:44 (时区未明)", "window_label": "48h补充·时区未明", "note": "源页提供日历日期但未标注时区，保守按48小时补充处理"}, "global_ref": null, "evidence_level": "多源交叉", "source_role": "international_service", "subregion": "", "warnings": []}, {"id": 1394, "fingerprint": "d958a6bc6d40f54e", "lang": "葡萄牙语", "headline": "马斯克旗下特斯拉与SpaceX放弃万亿美元级合并", "summary": "埃隆·马斯克旗下特斯拉与SpaceX已放弃合并计划。两家公司估值均超1万亿美元，该交易原有望成为史上最大规模合并之一。", "topic_tag": "科技", "event": "特斯拉与SpaceX放弃合并", "local": false, "source": "BBC 葡萄牙语", "independent_group": "bbc", "title": "Por que a Tesla e a SpaceX, de Elon Musk, desistiram da maior fusão da história", "url": "https://www.bbc.com/portuguese/articles/ck8dvl5g3j7yo", "evidence": "BBC官方公开RSS镜像标题/摘要", "reason": "万亿级科技合并告吹", "date_info": {"raw_date": "segunda-feira, 7 de dezembro de 2026 às 17:58:33", "parse_method": "localized_calendar", "freshness": "calendar_48h_tz_unknown", "published_utc": null, "published_beijing": null, "calendar_date": "2026-12-07", "age_hours": null, "timezone_known": false, "display_time": "源页 12-07 17:58 (时区未明)", "window_label": "48h补充·时区未明", "note": "源页提供日历日期但未标注时区，保守按48小时补充处理"}, "global_ref": 1, "evidence_level": "多源交叉", "source_role": "international_service", "subregion": "", "warnings": []}], "note": ""}, {"lang": "阿拉伯语", "region_id": "mena", "region": "中东与北非", "subregion": "海湾·黎凡特·北非", "tier": 1, "max_items": 1, "candidate_count": 38, "independent_groups": ["bbc", "gnews_cnn_arabic", "gnews_الجزيرة_نت", "gnews_الشرق_الأوسط", "gnews_العربية", "gnews_سكاي_نيوز_عربية", "gnews_صحيفة_سبق_الإلكترونية", "gnews_عكاظ", "sky_ar"], "items": [{"id": 901, "fingerprint": "4d019e81ae9dfc02", "lang": "阿拉伯语", "headline": "阿联酋AIREV与美国AI芯片商Tenstorrent扩大战略合作", "summary": "阿布扎比AI企业AIREV与美国AI芯片商Tenstorrent宣布扩大战略合作，结合美方半导体与阿联酋AI软件。", "topic_tag": "科技", "event": "阿联酋与美企扩大AI芯片合作", "local": true, "source": "Sky News Arabia", "independent_group": "sky_ar", "title": "\"إيريف\" و\"تينستورنت\" توسعان شراكتهما في الذكاء الاصطناعي", "url": "https://www.skynewsarabia.com/business/1909716-%D8%A5%D9%8A%D8%B1%D9%8A%D9%81-%D9%88-%D8%AA%D9%8A%D9%86%D8%B3%D8%AA%D9%88%D8%B1%D9%86%D8%AA-%D8%AA%D9%88%D8%B3%D8%B9%D8%A7%D9%86-%D8%B4%D8%B1%D8%A7%D9%83%D8%AA%D9%87%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A", "evidence": "媒体RSS标题/摘要", "reason": "海湾AI与美企芯片合作", "date_info": {"raw_date": "Tue, 08 Dec 2026 06:19:07 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T06:19:07+00:00", "published_beijing": "2026-12-08T14:19:07+08:00", "calendar_date": "2026-12-08", "age_hours": 1.31, "timezone_known": true, "display_time": "12-08 14:19 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}, {"lang": "土耳其语", "region_id": "mena", "region": "中东与北非", "subregion": "土耳其与周边", "tier": 2, "max_items": 1, "candidate_count": 35, "independent_groups": ["anadolu", "bbc"], "items": [{"id": 321, "fingerprint": "00a9e6ef49c9ea79", "lang": "土耳其语", "headline": "土耳其2025年医疗支出同比增45.1%，突破3.42万亿里拉", "summary": "据阿纳多卢通讯社报道，土耳其2025年医疗卫生支出较上年增长45.1%，达34225.17亿里拉（超3.42万亿里拉）。", "topic_tag": "财经", "event": "土耳其医疗支出飙升", "local": true, "source": "Anadolu", "independent_group": "anadolu", "title": "Türkiye'de sağlık harcamaları 2025'te 3 trilyon 422 milyar lirayı geçti", "url": "https://www.aa.com.tr/tr/ekonomi/turkiyede-saglik-harcamalari-2025te-3-trilyon-422-milyar-lirayi-gecti/4151367", "evidence": "媒体RSS标题/摘要", "reason": "高通胀下宏观支出数据", "date_info": {"raw_date": "Tue, 08 Dec 2026 10:29:42 +0300", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T07:29:42+00:00", "published_beijing": "2026-12-08T15:29:42+08:00", "calendar_date": "2026-12-08", "age_hours": 0.13, "timezone_known": true, "display_time": "12-08 15:29 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "单源报道", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}, {"lang": "斯瓦希里语", "region_id": "africa", "region": "非洲", "subregion": "东非", "tier": 2, "max_items": 1, "candidate_count": 27, "independent_groups": ["bbc", "gnews_bizna_kenya", "gnews_daily_nation", "gnews_global_vat_compliance", "gnews_kbc_digital", "gnews_materia_rinnovabile_|_re", "gnews_the_eastafrican", "gnews_the_eastleigh_voice", "gnews_the_standard", "gnews_the_star,_kenya", "gnews_updf", "gnews_www.standardmedia.co.ke"], "items": [{"id": 1129, "fingerprint": "218fad069eea1800", "lang": "斯瓦希里语", "headline": "肯尼亚公布未来十年5万亿先令基建计划", "summary": "肯尼亚公布十年5万亿肯尼亚先令基建计划，拟借NIF新增2.8万公里沥青路，并披露1540亿先令JKIA新航站楼选址。", "topic_tag": "财经", "event": "肯尼亚十年基建计划", "local": true, "source": "The Star, Kenya", "independent_group": "gnews_the_star,_kenya", "title": "Chirchir unveils Sh5 trillion infrastructure plan for next decade", "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOUZoQTRKRnlvLUw3dTAtdzRtRzQxeVRwalVzNEdZVzFEcWlqSjh2bVZacFMtWWpvZkFyRVRIalFxMEdidHYybUI4MlZNbUcyakEzNldjWkJqcHc3c2N4OWJ2NUk1MWQ2X1lLdmc3YVdVako3cVFnM3ZaLWZjMDBQdm1MaWgwc3VvYm5Ibk9lQ1l2RVVRc2hFRVNfdktMVjlDOEh1Wkh2WVVhbDFI?oc=5", "evidence": "聚合摘要（Google News 分区RSS）", "reason": "肯尼亚重大基建投资", "date_info": {"raw_date": "Mon, 07 Dec 2026 18:58:00 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-07T18:58:00+00:00", "published_beijing": "2026-12-08T02:58:00+08:00", "calendar_date": "2026-12-08", "age_hours": 12.66, "timezone_known": true, "display_time": "12-08 02:58 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "多源交叉", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}, {"lang": "阿姆哈拉语", "region_id": "africa", "region": "非洲", "subregion": "非洲之角", "tier": 2, "max_items": 1, "candidate_count": 15, "independent_groups": ["bbc", "gnews_acams", "gnews_addis_standard", "gnews_atta®_travel", "gnews_borkena", "gnews_dne_africa", "gnews_ecofin_agency", "gnews_ena_english", "gnews_irish_farmers_journal", "gnews_radio_tamazuj", "gnews_reliefweb", "gnews_sdg_knowledge_hub", "gnews_simply_wall_st", "gnews_sudan_tribune", "gnews_xinhua"], "items": [{"id": 1193, "fingerprint": "3ee9f8852a8ac81b", "lang": "阿姆哈拉语", "headline": "埃塞俄比亚启用米赞阿曼机场，提振咖啡与矿旅产业", "summary": "埃塞俄比亚总理阿比启用该国第二大咖啡产区米赞阿曼机场，成埃航第29个国内航点，拟带动咖啡、黄金及旅游业发展。", "topic_tag": "财经", "event": "埃塞米赞阿曼机场启用", "local": true, "source": "Ecofin Agency", "independent_group": "gnews_ecofin_agency", "title": "Ethiopia Bets on Mizan Aman Airport to Unlock Coffee, Gold and Tourism", "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNam9YdEFDdU9wUV96NTNQcDk5MUthTHczaVNFU0VEWGlaZzl2ZjFrWkMtVDNkdkJrYTJnVXNWZ0o5ejdQUjdhbXVWNE5qYWxFYmRjei1qLXhaeExHRWVMQXFOODZSZUM2WUt4cWZPQUlXYnVKMTFsZTVTRUZ1cFVvaGdYb3hhTTVuWi1ubVZyLUp3bktKRUtVNmFwNFBEYW5wbU84d1VHdFQ0Zm0wdDlRdU1RRzE2XzYydXJ3Y3F4WTlYLVlWNXVhc0VR?oc=5", "evidence": "聚合摘要（Google News 分区RSS）", "reason": "埃塞航空基建与经济", "date_info": {"raw_date": "Tue, 08 Dec 2026 07:03:00 GMT", "parse_method": "rfc2822", "freshness": "within_24h", "published_utc": "2026-12-08T07:03:00+00:00", "published_beijing": "2026-12-08T15:03:00+08:00", "calendar_date": "2026-12-08", "age_hours": 0.58, "timezone_known": true, "display_time": "12-08 15:03 北京时间", "window_label": "24h内", "note": ""}, "global_ref": null, "evidence_level": "多源交叉", "source_role": "native_local", "subregion": "", "warnings": []}], "note": ""}]}, "target_items": 29, "topic_tags": ["科技", "财经", "政策"], "limits_text": "本页面为公众号文章配套的「纯科技与产业公开报道」固定静态样刊，全部 29 条条目均节选自 2026-12-08 Gemini Neon v3.0 全量实测产物（涵盖 5 大区 15 种语言），所有条目均保留原媒体与原文直链，不随每日自动更新变动。", "validation_summary": "数据来源：2026-12-08 v3.0 全量实测（33 语种 177 条中筛选纯科技/产业/宏观公开报道 29 条）｜程序校验 0 报错 0 警告｜静态单文件零外部依赖。"}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('radar-data').textContent);
+const STORE_KEY = 'news_radar_read_' + DATA.digest.date;
+let readSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+let state = { region: 'ALL', tag: 'ALL', ev: 'ALL', q: '', hideRead: false };
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function saveRead() { localStorage.setItem(STORE_KEY, JSON.stringify([...readSet])); }
+
+function initHeader() {
+  const d = DATA.digest;
+  const total = d.groups.reduce((a, g) => a + g.items.length, 0);
+  document.getElementById('pageTitle').textContent = `算法之外的世界新闻频道｜科技与产业固定样刊（${d.date}）`;
+  document.getElementById('pageSub').textContent = `截止 ${d.cutoff_beijing} 北京时间 · ${d.regions.length}大区 ${d.groups.length}语种 ${total}/${DATA.target_items}条 · 模型 ${d.model}`;
+  document.getElementById('topCount').textContent = `${d.global_top10.length} 条`;
+  document.getElementById('bsCount').textContent = `${d.blindspots.length} 条`;
+}
+
+function makePills(containerId, values, key) {
+  const el = document.getElementById(containerId);
+  values.forEach(([val, label]) => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (state[key] === val ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => {
+      state[key] = val;
+      el.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      b.classList.add('active');
+      render();
+    };
+    el.appendChild(b);
+  });
+}
+
+function renderHighlights() {
+  const d = DATA.digest;
+  document.getElementById('topList').innerHTML = d.global_top10.map(t => `
+    <div class="item">
+      <div><span class="tag t-${esc(t.topic_tag)}">${esc(t.topic_tag)}</span>
+        <a href="${esc(t.url)}" target="_blank" rel="noopener">${t.rank}. ${esc(t.headline)}</a></div>
+      <div class="sum" style="margin-left:0">${esc(t.summary)} <span style="color:var(--muted);font-size:12px">（涉及：${esc((t.languages||[]).join('、'))}）</span></div>
+      ${t.perspective_diff ? `<div class="diff" style="margin-left:0"><b>视角差异：</b>${esc(t.perspective_diff)}</div>` : ''}
+    </div>`).join('') || '<div class="empty">暂无全球重点</div>';
+
+  document.getElementById('bsList').innerHTML = d.blindspots.map(b => `
+    <div class="item">
+      <div><span class="tag sub-b">${esc(b.lang)}</span><span class="tag t-${esc(b.topic_tag)}">${esc(b.topic_tag)}</span>
+        <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.headline)}</a></div>
+      <div class="sum" style="margin-left:0">${esc(b.summary)}</div>
+      <div class="meta" style="margin-left:0">看点：${esc(b.why_blindspot)}（${esc(b.source)}）</div>
+    </div>`).join('') || '<div class="empty">暂无盲区精选</div>';
+}
+
+function matchesItem(x, g) {
+  if (state.tag !== 'ALL' && x.topic_tag !== state.tag) return false;
+  if (state.ev !== 'ALL' && (x.evidence_level || '单源报道') !== state.ev) return false;
+  if (state.hideRead && readSet.has(x.fingerprint)) return false;
+  if (state.q) {
+    const hay = `${g.lang} ${x.headline} ${x.summary} ${x.source} ${x.title} ${x.subregion||''}`.toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
+function isFiltered() {
+  return state.region !== 'ALL' || state.tag !== 'ALL' || state.ev !== 'ALL' || state.q !== '' || state.hideRead;
+}
+
+function render() {
+  const d = DATA.digest;
+  const filtered = isFiltered();
+  document.getElementById('highlightsWrap').style.display = filtered ? 'none' : '';
+  const root = document.getElementById('regionsRoot');
+  let htmlOut = '';
+  let visibleTotal = 0;
+  let visibleLangs = 0;
+
+  for (const reg of d.regions) {
+    if (state.region !== 'ALL' && reg.id !== state.region) continue;
+    const rGroups = d.groups.filter(g => (g.region_id || d.regions[0].id) === reg.id);
+    let cardsHtml = '';
+    let regCount = 0;
+    for (const g of rGroups) {
+      const items = g.items.filter(x => matchesItem(x, g));
+      if (!items.length && filtered) continue;
+      if (items.length) visibleLangs += 1;
+      regCount += items.length;
+      visibleTotal += items.length;
+      const maxI = g.max_items || 5;
+      const wideCls = maxI >= 10 ? ' wide' : '';
+      const itemsHtml = items.map(x => {
+        const isRead = readSet.has(x.fingerprint);
+        const ev = x.evidence_level || '单源报道';
+        const dispTime = (x.date_info && x.date_info.display_time || '时间待核').replace(' 北京时间', '');
+        return `
+          <div class="item ${isRead ? 'read' : ''}" data-fp="${esc(x.fingerprint)}">
+            <div class="item-top">
+              <input type="checkbox" ${isRead ? 'checked' : ''} onchange="toggleRead('${esc(x.fingerprint)}', this.checked)">
+              <div>
+                <span class="tag t-${esc(x.topic_tag)}">${esc(x.topic_tag)}</span>
+                <span class="tag ev-${esc(ev)}">${esc(ev)}</span>
+                ${x.subregion ? `<span class="tag sub-b">${esc(x.subregion)}</span>` : ''}
+                ${x.global_ref ? `<span class="tag gr-b">关联全球#${x.global_ref}</span>` : ''}
+                <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a>
+              </div>
+            </div>
+            <div class="sum">${esc(x.summary)}</div>
+            <div class="meta">${esc(x.source)} · ${esc(dispTime)} · ${esc(x.evidence)} ｜ ${esc(x.title)}</div>
+          </div>`;
+      }).join('') || `<div class="meta" style="margin-left:0">暂无条目：${esc(g.note || '本轮未采集到满足条件的新闻')}</div>`;
+
+      cardsHtml += `
+        <div class="lang-card${wideCls}">
+          <div class="lang-hd"><span>${esc(g.lang)} · ${items.length}/${maxI}</span><small>${esc(g.subregion || '')}</small></div>
+          ${itemsHtml}
+        </div>`;
+    }
+    if (cardsHtml) {
+      htmlOut += `
+        <section class="region-sec">
+          <div class="region-hd">${esc(reg.name)}<span>${rGroups.length}语种 · 显示 ${regCount} 条 · ${esc(reg.subtitle || '')}</span></div>
+          <div class="lang-grid">${cardsHtml}</div>
+        </section>`;
+    }
+  }
+  const statusBar = document.getElementById('filterStatus');
+  if (filtered) {
+    const parts = [];
+    if (state.region !== 'ALL') {
+      const rObj = d.regions.find(r => r.id === state.region);
+      parts.push('大区：' + (rObj ? rObj.name : state.region));
+    }
+    if (state.tag !== 'ALL') parts.push('主题：' + state.tag);
+    if (state.ev !== 'ALL') parts.push('证据：' + state.ev);
+    if (state.q) parts.push('搜索：“' + state.q + '”');
+    if (state.hideRead) parts.push('已隐藏已读');
+    document.getElementById('filterStatusText').textContent =
+      `筛选生效（${parts.join(' · ')}）→ 共命中 ${visibleTotal} 条（覆盖 ${visibleLangs} 个语种）`;
+    statusBar.style.display = 'flex';
+  } else {
+    statusBar.style.display = 'none';
+  }
+  root.innerHTML = htmlOut || '<div class="panel empty">当前筛选条件下没有匹配的新闻条目</div>';
+}
+
+window.toggleRead = function(fp, checked) {
+  if (checked) readSet.add(fp); else readSet.delete(fp);
+  saveRead();
+  render();
+};
+
+initHeader();
+renderHighlights();
+makePills('regionFilters', [['ALL','全部大区'], ...DATA.digest.regions.map(r => [r.id, r.name])], 'region');
+makePills('tagFilters', [['ALL','全部主题'], ...DATA.topic_tags.map(t => [t, t])], 'tag');
+makePills('evFilters', [['ALL','全部证据'], ['多源交叉','多源交叉'], ['单源报道','单源报道'], ['单方口径','单方口径']], 'ev');
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.q = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('toggleReadBtn').addEventListener('click', e => {
+  state.hideRead = !state.hideRead;
+  e.target.classList.toggle('active', state.hideRead);
+  render();
+});
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+});
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  state = { region: 'ALL', tag: 'ALL', ev: 'ALL', q: '', hideRead: false };
+  document.getElementById('searchInput').value = '';
+  document.getElementById('toggleReadBtn').classList.remove('active');
+  ['regionFilters', 'tagFilters', 'evFilters'].forEach(id => {
+    const pills = document.getElementById(id).querySelectorAll('.pill');
+    pills.forEach((p, i) => p.classList.toggle('active', i === 0));
+  });
+  render();
+});
+
+document.getElementById('auditPanel').innerHTML = `<b>覆盖审计与口径说明</b><p>${esc(DATA.limits_text)}</p><p>${esc(DATA.validation_summary)}</p>`;
+
+Promise.resolve(null).then(()=>null); void('archive disabled on fixed sample'); //.then(r => r.ok ? r.json() : null).then(arch => {
+  if (!arch || !Array.isArray(arch.dates) || !arch.dates.length) return;
+  const sel = document.getElementById('archiveSelect');
+  sel.innerHTML = arch.dates.map(d => `<option value="${esc(d)}.html" ${d === DATA.digest.date ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  sel.style.display = 'inline-block';
+  sel.onchange = () => { window.location.href = sel.value; };
+}).catch(() => {});
+
+render();
+</script>
+</body>
+</html>
