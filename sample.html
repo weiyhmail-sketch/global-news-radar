@@ -329,13 +329,7 @@ document.getElementById('resetFilterBtn').addEventListener('click', () => {
 
 document.getElementById('auditPanel').innerHTML = `<b>覆盖审计与口径说明</b><p>${esc(DATA.limits_text)}</p><p>${esc(DATA.validation_summary)}</p>`;
 
-Promise.resolve(null).then(()=>null); void('archive disabled on fixed sample'); //.then(r => r.ok ? r.json() : null).then(arch => {
-  if (!arch || !Array.isArray(arch.dates) || !arch.dates.length) return;
-  const sel = document.getElementById('archiveSelect');
-  sel.innerHTML = arch.dates.map(d => `<option value="${esc(d)}.html" ${d === DATA.digest.date ? 'selected' : ''}>${esc(d)}</option>`).join('');
-  sel.style.display = 'inline-block';
-  sel.onchange = () => { window.location.href = sel.value; };
-}).catch(() => {});
+// Archive switcher intentionally disabled on standalone fixed sample page.
 
 render();
 </script>
